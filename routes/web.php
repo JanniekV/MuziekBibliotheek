@@ -12,3 +12,9 @@ Route::get('/home', [HomeController::class, 'show'])->name('home');
 Route::get('/library', [LibraryController::class, 'show'])->name('library');
 
 Route::get('/songs', [SongController::class, 'show'])->name('songs');
+
+// Toont de pagina met het formulier
+Route::get('/songs/create', [SongController::class, 'create'])->name('songs.create');
+
+// Ontvangt het verstuurde formulier
+Route::post('/songs', [SongController::class, 'store'])->name('songs.store');
