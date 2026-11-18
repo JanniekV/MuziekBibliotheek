@@ -1,0 +1,23 @@
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: #1e1e2f;
+}
+.navbar ul {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.navbar a {
+    color: #fff;
+    text-decoration: none;
+}
+.navbar a.active,
+.navbar a:hover {
+    color: #1db954;
+    border-bottom: 2px solid #1db954;
+}
