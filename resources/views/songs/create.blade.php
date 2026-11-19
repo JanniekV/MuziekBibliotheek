@@ -5,6 +5,10 @@
 @section('content')
 <h1>Nieuwe single toevoegen</h1>
 
+@if (session('success'))
+    <div class="success">{{ session('success') }}</div>
+@endif
+
 @if ($errors->any())
 <div class="errors">
     <ul>

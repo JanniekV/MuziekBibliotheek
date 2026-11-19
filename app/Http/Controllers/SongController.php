@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Song;
 
 class SongController extends Controller
 {
@@ -33,7 +34,19 @@ class SongController extends Controller
             'artist.max'    => 'De naam van de artiest mag maximaal 32 tekens zijn.',
         ]);
 
-        // Komt de code hier, dan is alles geldig
-        dd($validated);
+        // Stap 1: nieuw Song object
+        $song = new Song();
+
+        // Stap 2: properties vullen (links = kolomnaam, rechts = formulierveld)
+        $song->song_name    = $validated['name'];
+        $song->author       = $validated['artist'];
+        $song->release_year = $validated['year'];
+
+        // Stap 3: opslaan in de database
+        $song->save();
+
+        // Terug naar het formulier met een melding
+        return redirect()->route('songs.create')->with('success', 'Single toegevoegd!');
+
     }
 }
