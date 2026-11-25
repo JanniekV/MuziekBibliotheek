@@ -46,7 +46,19 @@ class SongController extends Controller
         $song->save();
 
         // Terug naar het formulier met een melding
-        return redirect()->route('songs.create')->with('success', 'Single toegevoegd!');
+        return to_route('songs.create')->with('success', 'Single toegevoegd!');
+    }
+    public function delete($id)
+    {
+        // Song ophalen via het id
+        $song = Song::find($id);
 
+        // Bestaat de song? Dan verwijderen
+        if ($song) {
+            $song->delete();
+        }
+
+        // Terug naar de library
+        return to_route('library')->with('success', 'Single verwijderd!');
     }
 }
