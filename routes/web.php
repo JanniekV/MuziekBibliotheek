@@ -18,3 +18,5 @@ Route::get('/songs/create', [SongController::class, 'create'])->name('songs.crea
 
 // Ontvangt het verstuurde formulier
 Route::post('/songs', [SongController::class, 'store'])->name('songs.store');
+
+Route::get('/song/delete/{id}', [SongController::class, 'delete'])->name('DeleteSong');
