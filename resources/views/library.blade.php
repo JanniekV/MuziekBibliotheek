@@ -9,7 +9,7 @@
 <p>Er staan nog geen singles in de bibliotheek.</p>
 @else
 @if (session('success'))
-    <div class="success">{{ session('success') }}</div>
+<div class="success">{{ session('success') }}</div>
 @endif
 <table>
     <thead>
@@ -28,6 +28,8 @@
             <td>{{ $song->author }}</td>
             <td>{{ $song->release_year }}</td>
             <td>
+                <a href="{{ route('UpdateSongForm', ['id' => $song->id]) }}">Bewerken</a>
+                |
                 <a href="{{ route('DeleteSong', ['id' => $song->id]) }}"
                     onclick="return confirm('Weet je zeker dat je deze single wilt verwijderen?')">
                     Verwijderen

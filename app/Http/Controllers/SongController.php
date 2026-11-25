@@ -61,4 +61,44 @@ class SongController extends Controller
         // Terug naar de library
         return to_route('library')->with('success', 'Single verwijderd!');
     }
+
+    //de update-pagina tonen
+    public function showUpdateForm($id)
+    {
+        //de song ophalen
+        $song = Song::find($id);
+
+        // Bestaat de song niet? Dan een 404-pagina
+        if (!$song) {
+            abort(404);
+        }
+
+        //de song meegeven aan de view
+        return view('updatesongform', ['song' => $song]);
+    }
+
+    //het formulier verwerken
+    public function update(Request $request)
+    {
+        //validatie (dezelfde regels als bij toevoegen, plus het id)
+        $validated = $request->validate([
+            'id'     => 'required|exists:songs,id',
+            'name'   => 'required|min:3|max:32',
+            'artist' => 'required|min:6|max:32',
+            'year'   => 'required|numeric',
+        ]);
+
+        // De bestaande song ophalen
+        $song = Song::find($validated['id']);
+
+        // Properties overschrijven
+        $song->song_name    = $validated['name'];
+        $song->author       = $validated['artist'];
+        $song->release_year = $validated['year'];
+
+        //opslaan (bij een bestaand record is dit een UPDATE)
+        $song->save();
+
+        return to_route('library')->with('success', 'Single bijgewerkt!');
+    }
 }

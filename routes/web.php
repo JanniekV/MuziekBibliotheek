@@ -20,3 +20,7 @@ Route::get('/songs/create', [SongController::class, 'create'])->name('songs.crea
 Route::post('/songs', [SongController::class, 'store'])->name('songs.store');
 
 Route::get('/song/delete/{id}', [SongController::class, 'delete'])->name('DeleteSong');
+
+Route::get('/song/update/{id}', [SongController::class, 'showUpdateForm'])->name('UpdateSongForm');
+
+Route::post('/song/update', [SongController::class, 'update'])->name('UpdateSong');
